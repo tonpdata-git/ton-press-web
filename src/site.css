@@ -255,6 +255,15 @@ img{max-width:100%;height:auto;display:block}
 .career{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
 .career .sh h2{font-size:20px}
 .career p{margin:0 0 8px;color:var(--ink2);font-size:14px}
+.career-sub{font-size:15px;font-weight:700;margin:24px 0 8px}
+.career-old a[aria-expanded=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.career-view{margin-top:16px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
+.career-view-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+.career-view-head a{font-size:14px;color:var(--teal2)}
+.career-view table{border-collapse:collapse;font-size:14px;max-width:100%}
+.career-view td,.career-view th{border:1px solid var(--line);padding:4px 8px}
+.career-view img{max-width:100%;height:auto}
+.career-loading{color:var(--ink2)}
 
 /* ---------- 開幕演出（app.js の intro()。トップ・1 回の訪問で 1 度だけ） ---------- */
 html.intro-lock{overflow:hidden}
