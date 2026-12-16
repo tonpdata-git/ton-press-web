@@ -54,17 +54,33 @@
       ['進路データ2020', '/2021/08/sinro2020.html'],
       ['進路データ2019', '/2019/12/shinrodata2019.html']
     ],
+    // 2015年に作った学部ごとの就職データ（中身は2013・2014年度）（固定ページ）。進路データの欄の中で、押すとその場に開く
+    careerOld: [
+      ['文学部', '/p/blog-page_13.html'],
+      ['教育学部', '/p/blog-page_1.html'],
+      ['法学部', '/p/blog-page_43.html'],
+      ['経済学部', '/p/blog-page_3.html'],
+      ['理学研究科', '/p/blog-page_59.html'],
+      ['薬学研究科', '/p/blog-page_49.html'],
+      ['工学研究科', '/p/blog-page_95.html'],
+      ['農学研究科', '/p/blog-page_78.html']
+    ],
     footer: {
       about: [
         ['報道部について', '/p/blog-page_41.html'],
         ['「東北大学新聞」とは', '/p/blog-page_73.html'],
         ['新聞配布場所一覧', '/p/blog-page_19.html'],
         // 「報道部について」の最後に部員募集の案内がある（旧テーマの「入部を希望する方へ」の置き換え）
-        ['入部を希望する方へ', '/p/blog-page_41.html']
+        ['入部を希望する方へ', '/p/blog-page_41.html'],
+        ['活動紹介', '/p/blog-page_27.html'],
+        ['活動歳時記', '/p/blog-page_28.html'],
+        ['特設ページアーカイブ', '/p/blog-page_18.html']
       ],
       contact: [
         ['お問い合わせ', '/p/blog-page_15.html'],
         ['広告掲載について', '/p/blog-page_12.html'],
+        ['無料定期購読のご案内', '/p/blog-page_96.html'],
+        ['読者アンケート', '/p/blog-page_25.html'],
         ['PDF版', '/p/blog-page_7286.html'],
         ['X（@ton_press）', 'https://twitter.com/ton_press']
       ]
@@ -531,8 +547,37 @@
     box.className = 'career';
     box.innerHTML = '<div class="sh"><h2>進路データ</h2></div>' +
       '<p>東北大生の卒業後の進路をまとめた記事です。</p><div class="tags">' +
-      CONFIG.careerData.map(function (c) { return '<a href="' + esc(c[1]) + '">' + esc(c[0]) + '</a>'; }).join('') + '</div>';
+      CONFIG.careerData.map(function (c) { return '<a href="' + esc(c[1]) + '">' + esc(c[0]) + '</a>'; }).join('') + '</div>' +
+      (CONFIG.careerOld.length ? '<h3 class="career-sub">学部別の就職データ（2013・2014年度）</h3><div class="tags career-old">' +
+        CONFIG.careerOld.map(function (c) {
+          return '<a href="' + esc(c[1]) + '" aria-expanded="false">' + esc(c[0]) + '</a>';
+        }).join('') + '</div><div class="career-view" hidden></div>' : '');
     body.parentNode.insertBefore(box, body.nextSibling);
+
+    // 古い学部別のページは、別のページへ飛ばずに、その場で本文を読み込んで開く
+    var view = $('.career-view', box), cache = {};
+    box.querySelectorAll('.career-old a').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var open = a.getAttribute('aria-expanded') === 'true';
+        box.querySelectorAll('.career-old a').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+        if (open) { view.hidden = true; return; }
+        a.setAttribute('aria-expanded', 'true');
+        view.hidden = false;
+        var url = a.getAttribute('href');
+        function show(html) {
+          view.innerHTML = '<div class="career-view-head"><b>' + esc(a.textContent) + '　就職データ</b>' +
+            '<a href="' + esc(url) + '">ページで開く ›</a></div>' + html;
+        }
+        if (cache[url]) return show(cache[url]);
+        view.innerHTML = '<p class="career-loading">読み込み中…</p>';
+        fetch(url).then(function (r) { return r.text(); }).then(function (t) {
+          var doc = new DOMParser().parseFromString(t, 'text/html'), pb = doc.querySelector('.post-body');
+          cache[url] = pb ? pb.innerHTML : '<p>読み込めませんでした。</p>';
+          if (a.getAttribute('aria-expanded') === 'true') show(cache[url]);
+        }, function () { location.href = url; });
+      });
+    });
   }
 
   /* ---------- 試験用ブログ：固定ページの住所を題名で引き直す ----------
