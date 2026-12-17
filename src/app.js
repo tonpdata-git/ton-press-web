@@ -30,7 +30,9 @@
     // トップを開いたときの開幕演出。やめたいときは enabled を false にするだけ
     // minMs：演出を最低限見せる長さ／maxMs：記事が遅くても幕を上げる長さ（ミリ秒）
     intro: { enabled: true, minMs: 2700, maxMs: 4200 },
-    tagline: '創刊60周年　学生目線の記事を届ける東北大学新聞',
+    // キャッチコピー。{周年} は、創刊日（1966年11月25日）から数えた周年に自動で置き換わる（毎年11月25日に1つ上がる）
+    tagline: '創刊{周年}周年　学生目線の記事を届ける東北大学新聞',
+    founded: '1966-11-25',
     // ヘッダーのメニュー（[表示名, リンク先]）
     nav: [
       ['トップ', '/'],
@@ -86,6 +88,14 @@
       ]
     }
   };
+
+  // 創刊からの周年を数えて、キャッチコピーに入れる
+  (function () {
+    var f = CONFIG.founded.split('-').map(Number), now = new Date();
+    var n = now.getFullYear() - f[0];
+    if (now.getMonth() + 1 < f[1] || (now.getMonth() + 1 === f[1] && now.getDate() < f[2])) n--;
+    CONFIG.tagline = CONFIG.tagline.replace('{周年}', n);
+  })();
 
   /* ---------- 道具 ---------- */
   var $ = function (s, r) { return (r || document).querySelector(s); };

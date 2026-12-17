@@ -1,6 +1,6 @@
 # よくある変更
 
-どれも Pull Request で行い、[release.md](release.md) の手順で本番に出す。
+どれも main で直して保存し、[release.md](release.md) の手順で本番に出す。
 
 ## メニューを変える
 
@@ -32,7 +32,7 @@ sections: [
 
 ## キャッチコピーを変える
 
-`CONFIG.tagline`。
+`CONFIG.tagline`。`{周年}` の所は、創刊日（`CONFIG.founded`）から数えた数字に自動で置き換わる。毎年の書き換えは要らない。
 
 ## 色を変える
 
